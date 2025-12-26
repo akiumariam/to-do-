@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Telegram Tasks Fixed</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <header class="topbar">
+      <button id="menuBtn" class="hamburger">☰</button>
+
+      <span style="color: white; font-weight: bold; font-size: 1.2rem"
+        >Telegram Tasks</span
+      >
+    </header>
+
+    <div id="overlay" class="overlay"></div>
+
+    <aside id="side-bar" class="side-bar">
+      <div class="sidebar-header">
+        <div class="avatar">
+          <img
+            id="profile-picture"
+            class="profile-picture"
+            src="./Assets/images/profile.jpg"
+            alt=""
+          />
+        </div>
+
+        <div class="user-info">
+          <div class="username">Username</div>
+
+          <div class="status">Set status</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-item update-profile">
+          <span class="icon">
+            <img
+              id="icon-image"
+              src="./Assets/Icons/myprofile.png"
+              alt="profile-icon"
+            />
+          </span>
+
+          <span class="label">My Profile</span>
+        </div>
+
+        <div class="menu-item">
+          <span class="icon">
+            <img
+              id="icon-image"
+              src="./Assets/Icons/add-icon.jpg"
+              alt="profile-icon"
+            />
+          </span>
+
+          <span class="label">Add Category</span>
+        </div>
+
+        <div class="menu-item">
+          <span class="icon"></span>
+
+          <span class="label">Menu Item</span>
+        </div>
+
+        <div class="menu-item">
+          <span class="icon">
+            <img
+              id="icon-image"
+              src="./Assets/Icons/setting-icon.png"
+              alt="Setting Icon"
+            />
+          </span>
+
+          <span class="label">Setting</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>Dark Mode</span>
+
+        <div id="theme-toggle" class="toggle"></div>
+      </div>
+    </aside>
+
+    <main class="main-layout">
+      <aside class="sidebar-desktop">
+        <div style="padding: 20px; color: var(--tg-blue); font-weight: bold">
+          🔵 Desktop
+        </div>
+
+        <div id="side-nav"></div>
+      </aside>
+
+      <section class="list-pane">
+        <nav class="mobile-tabs" id="mobile-tabs"></nav>
+
+        <div id="task-container" class="scroll-container"></div>
+
+        <button id="addTaskBtn" class="fab-btn">+</button>
+      </section>
+
+      <section class="details-pane" id="detail-pane">
+        <button onclick="closeMobileDetail()" id="back-btn" class="back-btn">
+          ← Back
+        </button>
+
+        <div id="detail-content">
+          <h2 class="empty-state">Select a task to see details</h2>
+        </div>
+      </section>
+    </main>
+
+    <div id="customModal" class="modal-overlay">
+      <div class="modal-content">
+        <h3 id="modalTitle">Enter Password</h3>
+
+        <input type="password" id="modalInput" placeholder="Enter here..." />
+
+        <div class="modal-actions">
+          <button id="modalCancel">Cancel</button>
+
+          <button id="modalConfirm">OK</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
+<!-- version one -->

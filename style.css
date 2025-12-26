@@ -1,0 +1,807 @@
+/* --- CSS VARIABLES --- */
+
+:root {
+  --tg-blue: #2481cc;
+
+  --tg-bg-gray: #f4f4f5;
+
+  --tg-border: #dfe1e5;
+
+  --urgent-red: #d32f2f;
+
+  --bg-main: #ffffff;
+
+  --text-main: #000000;
+
+  --text-secondary: #888888;
+}
+
+[data-theme="dark"] {
+  --tg-blue: #6ab3f3;
+
+  --tg-bg-gray: #17212b;
+
+  --tg-border: #121922;
+
+  --urgent-red: #ef5350;
+
+  --bg-main: #0e1621;
+
+  --text-main: #ffffff;
+
+  --text-secondary: #8e969c;
+}
+
+/* RESET */
+
+* {
+  margin: 0;
+
+  padding: 0;
+
+  box-sizing: border-box;
+
+  font-family: system-ui, -apple-system, BlinkMacSystemFont;
+}
+
+/* HIDE SCROLLBARS (BUT KEEP SCROLLING) */
+
+* {
+  scrollbar-width: none; /* Firefox */
+
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none; /* Chrome/Safari/Opera */
+}
+
+body {
+  height: 100vh;
+
+  background: var(--bg-main);
+
+  color: var(--text-main);
+
+  overflow: hidden;
+}
+
+/* --- SIDEBAR (YOUR ORIGINAL CODE) --- */
+
+.side-bar {
+  position: fixed;
+
+  top: 0;
+
+  left: 0;
+
+  width: 280px;
+
+  height: 100vh;
+
+  background: #17212b;
+
+  transform: translateX(-100%);
+
+  transition: transform 0.3s ease;
+
+  z-index: 2000;
+
+  color: white;
+}
+
+.side-bar.open {
+  transform: translateX(0);
+}
+
+.sidebar-header {
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 16px;
+
+  background: #1f2c38;
+}
+
+.avatar {
+  width: 48px;
+
+  border-radius: 50%;
+
+  height: 48px;
+
+  background: #3b4a5a;
+}
+
+.profile-picture {
+  width: 100%;
+
+  height: 100%;
+
+  border-radius: 50%;
+}
+
+.user-info {
+  display: flex;
+
+  flex-direction: column;
+}
+
+.username {
+  font-weight: 600;
+
+  font-size: 15px;
+}
+
+.status {
+  font-size: 13px;
+
+  color: #6ab3f3;
+}
+
+.sidebar-menu {
+  flex: 1;
+
+  padding: 8px 0;
+}
+
+.menu-item {
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+
+  padding: 12px 20px;
+
+  transition: background 0.2s;
+
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background: #1f2c38;
+}
+
+.icon {
+  width: 22px;
+
+  height: 22px;
+
+  background: #3b4a5a;
+
+  border-radius: 6px;
+
+  overflow: hidden;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+}
+
+#icon-image {
+  width: 100%;
+
+  height: 100%;
+
+  border-radius: 6px;
+}
+
+.label {
+  font-size: 15px;
+}
+
+.sidebar-footer {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  padding: 14px 20px;
+
+  border-top: 1px solid #1f2c38;
+
+  position: absolute;
+
+  bottom: 0;
+
+  width: 100%;
+}
+
+.toggle {
+  width: 40px;
+
+  height: 22px;
+
+  background: #2f3b48;
+
+  border-radius: 999px;
+
+  position: relative;
+
+  cursor: pointer;
+}
+
+.toggle::after {
+  content: "";
+
+  width: 18px;
+
+  height: 18px;
+
+  background: #6ab3f3;
+
+  border-radius: 50%;
+
+  position: absolute;
+
+  top: 2px;
+
+  right: 2px;
+
+  transition: 0.3s;
+}
+
+[data-theme="dark"] .toggle::after {
+  right: 20px;
+
+  background: #fff;
+}
+
+/* --- TOPBAR & OVERLAY --- */
+
+.topbar {
+  height: 56px;
+
+  background: #17212b;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 16px;
+
+  padding: 0 16px;
+
+  z-index: 1001;
+}
+
+.hamburger {
+  font-size: 22px;
+
+  background: none;
+
+  border: none;
+
+  color: white;
+
+  cursor: pointer;
+}
+
+.overlay {
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.4);
+
+  opacity: 0;
+
+  pointer-events: none;
+
+  transition: opacity 0.3s ease;
+
+  z-index: 1500;
+}
+
+.overlay.active {
+  opacity: 1;
+
+  pointer-events: all;
+}
+
+/* --- MAIN LAYOUT --- */
+
+.main-layout {
+  display: flex;
+
+  height: calc(100vh - 56px);
+
+  width: 100%;
+}
+
+/* Desktop Sidebar Column */
+
+.sidebar-desktop {
+  width: 200px;
+
+  border-right: 1px solid var(--tg-border);
+
+  background: var(--tg-bg-gray);
+
+  display: flex;
+
+  flex-direction: column;
+
+  flex-shrink: 0;
+}
+
+/* List Column */
+
+.list-pane {
+  width: 300px;
+
+  border-right: 1px solid var(--tg-border);
+
+  display: flex;
+
+  flex-direction: column;
+
+  flex-shrink: 0;
+
+  background: var(--bg-main);
+}
+
+.scroll-container {
+  overflow-y: auto;
+
+  flex: 1;
+}
+
+/* Details Column */
+
+.details-pane {
+  flex: 1;
+
+  min-width: 0;
+
+  padding: 40px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  background: var(--bg-main);
+
+  overflow-y: auto;
+}
+
+/* NAV ITEMS */
+
+.nav-item {
+  padding: 12px 20px;
+
+  cursor: pointer;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  transition: 0.2s;
+
+  color: var(--text-main);
+}
+
+.nav-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.nav-item.active {
+  background: rgba(36, 129, 204, 0.1);
+
+  color: var(--tg-blue);
+
+  font-weight: 600;
+
+  border-left: 4px solid var(--tg-blue);
+}
+
+/* TASKS */
+
+.task-item {
+  padding: 15px;
+
+  border-bottom: 1px solid var(--tg-border);
+
+  cursor: pointer;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+.task-item:hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.dot {
+  width: 10px;
+
+  height: 10px;
+
+  border-radius: 50%;
+}
+
+.task-meta {
+  margin-left: auto;
+
+  font-size: 0.85rem;
+
+  color: var(--text-secondary);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+.mobile-tabs {
+  display: none;
+
+  overflow-x: auto;
+
+  padding: 10px;
+
+  border-bottom: 1px solid var(--tg-border);
+
+  gap: 20px;
+
+  white-space: nowrap;
+}
+
+.back-btn {
+  display: none;
+
+  margin-bottom: 20px;
+
+  border: none;
+
+  background: none;
+
+  color: var(--tg-blue);
+
+  font-size: 1.2rem;
+
+  cursor: pointer;
+}
+
+.empty-state {
+  color: #ccc;
+
+  text-align: center;
+
+  margin-top: 50px;
+}
+
+@media (max-width: 850px) {
+  .sidebar-desktop {
+    display: none;
+  }
+
+  .list-pane {
+    width: 100%;
+  }
+
+  .mobile-tabs {
+    display: flex;
+  } /* Tabs visible on mobile only */
+
+  .details-pane {
+    display: none;
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    z-index: 2500;
+  }
+
+  .details-pane.mobile-open {
+    display: block;
+  }
+
+  .back-btn {
+    display: block;
+  }
+}
+
+/* ghjklhgjkh */
+
+/* ghjklhgjkh */
+
+/* ghjklhgjkh */
+
+/* FLOATING ACTION BUTTON (FAB) */
+
+.list-pane {
+  position: relative; /* This keeps the button inside the list pane */
+}
+
+.fab-btn {
+  position: absolute;
+
+  bottom: 25px;
+
+  right: 25px;
+
+  width: 56px;
+
+  height: 56px;
+
+  background: var(--tg-blue);
+
+  color: white;
+
+  border: none;
+
+  border-radius: 50%;
+
+  font-size: 28px;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  z-index: 10;
+
+  transition: transform 0.2s ease;
+}
+
+.fab-btn:hover {
+  transform: scale(1.1); /* Makes it slightly bigger when you hover */
+}
+
+/* HIDE SCROLLBARS FOR ALL ELEMENTS */
+
+* {
+  scrollbar-width: none; /* Firefox */
+
+  -ms-overflow-style: none; /* Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Styling for the delete button in the sidebar */
+
+/* Styling for the delete button - visible on mobile, hover on desktop */
+
+/* 1. Base style for the X button */
+
+.delete-cat {
+  color: #ff4d4d;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  padding: 0 5px;
+
+  display: inline-block; /* Makes it behave like a button */
+}
+
+/* 2. DESKTOP RULE: Hide the X until the mouse hovers */
+
+@media (hover: hover) {
+  .delete-cat {
+    opacity: 0; /* Hidden on computer by default */
+
+    transition: opacity 0.2s;
+  }
+
+  .nav-item:hover .delete-cat,
+  .tab:hover .delete-cat {
+    opacity: 1; /* Shows when mouse is over it */
+  }
+}
+
+/* 3. MOBILE RULE: Force the X to be visible always */
+
+@media (hover: none) {
+  .delete-cat {
+    opacity: 1 !important; /* Force visibility on touch screens */
+
+    visibility: visible !important;
+
+    display: inline-block !important;
+  }
+}
+
+/* On Desktop (devices with a mouse), we keep it hidden until hover */
+
+@media (hover: hover) {
+  .delete-cat {
+    opacity: 0;
+  }
+
+  .nav-item:hover .delete-cat {
+    opacity: 1;
+  }
+}
+
+/* On Mobile/Touch, it stays visible so you can tap it */
+
+@media (hover: none) {
+  .delete-cat {
+    opacity: 1;
+  }
+}
+
+.nav-item:hover .delete-cat {
+  opacity: 1; /* Show the 'X' when you hover over the category name */
+}
+
+.delete-cat:hover {
+  background: rgba(255, 77, 77, 0.1);
+
+  transform: scale(1.2);
+}
+
+/* MODAL STYLES */
+
+.modal-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  background: rgba(0, 0, 0, 0.7);
+
+  display: none; /* Hidden by default */
+
+  align-items: center;
+
+  justify-content: center;
+
+  z-index: 3000; /* Above everything else */
+}
+
+.modal-content {
+  background: var(--tg-bg-gray);
+
+  padding: 20px;
+
+  border-radius: 12px;
+
+  width: 90%;
+
+  max-width: 320px;
+
+  text-align: center;
+
+  color: var(--text-main);
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.modal-content input {
+  width: 100%;
+
+  padding: 10px;
+
+  margin: 15px 0;
+
+  border-radius: 6px;
+
+  border: 1px solid var(--tg-border);
+
+  background: var(--bg-main);
+
+  color: var(--text-main);
+}
+
+.modal-actions {
+  display: flex;
+
+  gap: 10px;
+
+  justify-content: flex-end;
+}
+
+.modal-actions button {
+  padding: 8px 16px;
+
+  border: none;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+}
+
+#modalConfirm {
+  background: var(--tg-blue);
+
+  color: white;
+}
+
+#modalCancel {
+  background: transparent;
+
+  color: var(--text-secondary);
+}
+
+/* Task delete button styling */
+
+/* --- IMPROVED DELETE BUTTON LAYOUT --- */
+
+/* Base style for both Category and Task 'X' buttons */
+.delete-cat,
+.delete-task {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%; /* Makes the hover effect a perfect circle */
+  color: #ff4d4d;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0; /* Prevents the X from squishing if text is long */
+  margin-left: 10px;
+}
+
+/* Hover effect */
+.delete-cat:hover,
+.delete-task:hover {
+  background: rgba(255, 77, 77, 0.1);
+  transform: scale(1.1);
+}
+
+/* Ensure Nav Items (Categories) use Space-Between */
+.nav-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  width: 100%;
+}
+
+/* Ensure Task Items use Space-Between */
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  width: 100%;
+}
+
+/* Desktop Visibility Logic: Only show 'X' on hover */
+@media (hover: hover) {
+  .delete-cat,
+  .delete-task {
+    opacity: 0;
+  }
+  .nav-item:hover .delete-cat,
+  .task-item:hover .delete-task,
+  .tab:hover .delete-cat {
+    opacity: 1;
+  }
+}
+
+/* Mobile Visibility Logic: Always show 'X' */
+@media (hover: none) {
+  .delete-cat,
+  .delete-task {
+    opacity: 1;
+  }
+}
+/* version 1 */
